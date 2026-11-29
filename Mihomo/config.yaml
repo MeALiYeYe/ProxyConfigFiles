@@ -202,10 +202,6 @@ rule-providers:
     <<: *dom
     path: ./rules/apple.mrs
     url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo-lite/geosite/apple.mrs"
-  apple_ip:
-    <<: *ipc
-    path: ./rules/apple_ip.mrs
-    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo-lite/geoip/apple.mrs"
   microsoft:
     <<: *dom
     path: ./rules/microsoft.mrs
@@ -248,7 +244,6 @@ rules:
   - rule-set,cloudflare_ip,Cloudflare,no-resolve
   - rule-set,github,Github
   - rule-set,apple,Apple
-  - rule-set,apple_ip,Apple,no-resolve
   - rule-set,microsoft,Microsoft
   - rule-set,geolocation-!cn,Foreign
   - MATCH,Final
