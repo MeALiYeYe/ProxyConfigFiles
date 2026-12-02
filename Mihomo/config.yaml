@@ -310,6 +310,7 @@ sniffer:
 listeners:
   - name: ebpf-in
     type: ebpf
+    mode: hybrid
     network:
       - tcp
       - udp
@@ -317,7 +318,6 @@ listeners:
     bypass-rule-set:
       - cn_ip
     local:
-      enanle: true
       data-plane: cgroup
       dns-mode: hijack
       ipv6: true
@@ -325,7 +325,6 @@ listeners:
       include-package: []
       exclude-package: []
     shared:
-      enable: true
       data-plane: packet_rewrite
       interface:
         - wlan0
