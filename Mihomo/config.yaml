@@ -1,5 +1,4 @@
-# 代理集锚点
-代理订阅: &Proxyer
+Proxyer: &Proxyer
   type: http
   interval: 86400
   exclude-filter: '(?i)(?:套餐|官网|官方|网址|售后|过期|剩余|到期|流量|更新|重置|免流|使用|教程)'
@@ -12,7 +11,6 @@
       - "clash.meta"
       - "mihomo"
 
-# 代理集
 proxy-providers:
   Sub:
     <<: *Proxyer
@@ -23,7 +21,6 @@ proxy-providers:
     path: ./proxies/VPS.yaml
     url: http://127.0.0.1:3000/download/VPS?target=ClashMeta
 
-# 出站代理
 proxies:
   - name: 🟢 直连
     type: direct
@@ -31,8 +28,7 @@ proxies:
   - name: 🚫 拒绝
     type: reject
 
-# 代理组锚点
-智能节点地区组: &Smartp
+Smartp: &Smartp
   type: smart
   include-all-providers: true
   policy-priority: '(?:^|[^0-9.])0\.\d+(?:[^0-9.]|$):1.5'
@@ -43,7 +39,7 @@ proxies:
   lazy: false
   hidden: true
 
-软件分流组: &Groupp
+Groupp: &Groupp
   type: select
   proxies:
     - 🟢 直连
@@ -55,7 +51,6 @@ proxies:
   url: "https://captive.apple.com"
   hidden: false
 
-# 代理组
 proxy-groups:
   - name: Domestic
     <<: *Groupp
@@ -111,20 +106,18 @@ proxy-groups:
     filter: '(?i)(?:VPS|hkv|自建)'
     icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Server.png"
 
-# 规则集锚点
 rule-anchor:
-  域名规则集: &dom
+  dom: &dom
     type: http
     behavior: domain
     format: mrs
     interval: 86400
-  ip规则集: &ipc
+  ipc: &ipc
     type: http
     behavior: ipcidr
     format: mrs
     interval: 86400
 
-# 规则集
 rule-providers:
   directs:
     <<: *dom
@@ -219,36 +212,34 @@ rule-providers:
     path: ./rules/cn_ip.mrs
     url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs"
 
-# 路由规则
 rules:
   - DST-PORT,123,🟢 直连
   - DST-PORT,5228-5230,🟢 直连
-  - rule-set,ntp,🟢 直连
-  - rule-set,googlefcm,🟢 直连
-  - rule-set,private,🟢 直连
-  - rule-set,private_ip,🟢 直连,no-resolve
-  - rule-set,ads-all,🚫 拒绝
-  - rule-set,awavenue,🚫 拒绝
-  - rule-set,rejects,🚫 拒绝
-  - rule-set,directs,Domestic
-  - rule-set,proxys,Foreign
-  - rule-set,cn,Domestic
-  - rule-set,cn_ip,Domestic,no-resolve
-  - rule-set,emby,Emby
-  - rule-set,ai-chat-!cn,Ai
-  - rule-set,telegram,Telegram
-  - rule-set,telegram_ip,Telegram,no-resolve
-  - rule-set,google,Google
-  - rule-set,google_ip,Google,no-resolve
-  - rule-set,cloudflare,Cloudflare
-  - rule-set,cloudflare_ip,Cloudflare,no-resolve
-  - rule-set,github,Github
-  - rule-set,apple,Apple
-  - rule-set,microsoft,Microsoft
-  - rule-set,geolocation-!cn,Foreign
+  - RULE-SET,ntp,🟢 直连
+  - RULE-SET,googlefcm,🟢 直连
+  - RULE-SET,private,🟢 直连
+  - RULE-SET,private_ip,🟢 直连,no-resolve
+  - RULE-SET,ads-all,🚫 拒绝
+  - RULE-SET,awavenue,🚫 拒绝
+  - RULE-SET,rejects,🚫 拒绝
+  - RULE-SET,directs,Domestic
+  - RULE-SET,proxys,Foreign
+  - RULE-SET,cn,Domestic
+  - RULE-SET,cn_ip,Domestic,no-resolve
+  - RULE-SET,emby,Emby
+  - RULE-SET,ai-chat-!cn,Ai
+  - RULE-SET,telegram,Telegram
+  - RULE-SET,telegram_ip,Telegram,no-resolve
+  - RULE-SET,google,Google
+  - RULE-SET,google_ip,Google,no-resolve
+  - RULE-SET,cloudflare,Cloudflare
+  - RULE-SET,cloudflare_ip,Cloudflare,no-resolve
+  - RULE-SET,github,Github
+  - RULE-SET,apple,Apple
+  - RULE-SET,microsoft,Microsoft
+  - RULE-SET,geolocation-!cn,Foreign
   - MATCH,Final
 
-# 全局设置
 mixed-port: 7890
 redir-port: 9797
 tproxy-port: 9898
@@ -280,7 +271,6 @@ profile:
   store-fake-ip: true
   smart-collector-size: 100
 
-# 域名嗅探
 sniffer:
   enable: true
   force-dns-mapping: true
@@ -306,11 +296,9 @@ sniffer:
   skip-domain:
     - "rule-set:private"
 
-# 入栈监听
 listeners:
   - name: ebpf-in
     type: ebpf
-    mode: hybrid
     network:
       - tcp
       - udp
@@ -318,6 +306,7 @@ listeners:
     bypass-rule-set:
       - cn_ip
     local:
+      enable: true
       data-plane: cgroup
       dns-mode: hijack
       ipv6: true
@@ -325,16 +314,17 @@ listeners:
       include-package: []
       exclude-package: []
     shared:
+      enable: true
       data-plane: packet_rewrite
       interface:
         - wlan0
         - ap0
         - rndis0
+        - br-lan
       dns-mode: hijack
       ipv6: true
       bypass-private-address: false
 
-# tunnel虚拟网卡
 tun:
   enable: false
   device: Mihomo
@@ -347,12 +337,10 @@ tun:
   auto-detect-interface: true
   strict-route: true
 
-# hosts
 hosts:
   services.googleapis.cn:
     - services.googleapis.com
 
-# DNS
 dns:
   enable: true
   listen: :1053
@@ -369,10 +357,10 @@ dns:
     - "+.msftconnecttest.com"
     - "+.msftncsi.com"
     - "+.captive.apple.com"
-  国内DNS: &cndoh
+  cndoh: &cndoh
     - 'quic://dns.alidns.com'
     - 'https://dns.alidns.com/dns-query'
-  国外DNS: &cgdoh
+  cgdoh: &cgdoh
     - 'https://dns.google/dns-query#Google'
     - 'https://cloudflare-dns.com/dns-query#Cloudflare'
   default-nameserver:
