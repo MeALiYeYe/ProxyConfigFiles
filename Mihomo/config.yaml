@@ -256,12 +256,10 @@ skip-auth-prefixes:
   - 10.0.0.0/8
   - 127.0.0.0/8
   - 192.168.0.0/16
-
 geo-auto-update: true
 geo-update-interval: 168
 geox-url:
   asn: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/GeoLite2-ASN.mmdb"
-
 lgbm-auto-update: true
 lgbm-update-interval: 360
 lgbm-url: "https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model-large.bin"
@@ -311,8 +309,6 @@ listeners:
       dns-mode: hijack
       ipv6: true
       bypass-private-address: true
-      include-package: []
-      exclude-package: []
     shared:
       enable: true
       data-plane: packet_rewrite
@@ -338,8 +334,7 @@ tun:
   strict-route: true
 
 hosts:
-  services.googleapis.cn:
-    - services.googleapis.com
+  services.googleapis.cn: services.googleapis.com
 
 dns:
   enable: true
@@ -363,12 +358,6 @@ dns:
   cgdoh: &cgdoh
     - 'https://dns.google/dns-query#Google'
     - 'https://cloudflare-dns.com/dns-query#Cloudflare'
-  default-nameserver:
-    - 223.5.5.5
-    - 223.6.6.6
-    - '2400:3200::1'
-    - '2400:3200:baba::1'
-  proxy-server-nameserver: *cndoh
   nameserver-policy:
     'rule-set:ads-all,awavenue,rejects': rcode://success
     'rule-set:cn,apple,microsoft,directs': *cndoh
