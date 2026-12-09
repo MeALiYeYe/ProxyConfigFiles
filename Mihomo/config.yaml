@@ -224,6 +224,8 @@ rules:
   - RULE-SET,rejects,🚫 拒绝
   - RULE-SET,directs,Domestic
   - RULE-SET,proxys,Foreign
+  - RULE-SET,cn,Domestic
+  - RULE-SET,cn_ip,Domestic,no-resolve
   - RULE-SET,emby,Emby
   - RULE-SET,ai-chat-!cn,Ai
   - RULE-SET,telegram,Telegram
@@ -236,8 +238,6 @@ rules:
   - RULE-SET,apple,Apple
   - RULE-SET,microsoft,Microsoft
   - RULE-SET,geolocation-!cn,Foreign
-  - RULE-SET,cn,Domestic
-  - RULE-SET,cn_ip,Domestic,no-resolve
   - MATCH,Final
 
 mixed-port: 7890
