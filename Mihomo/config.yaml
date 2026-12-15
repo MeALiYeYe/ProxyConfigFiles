@@ -36,7 +36,6 @@ Smartp: &Smartp
   collectdata: false
   prefer-asn: true
   url: "https://captive.apple.com"
-  lazy: false
   hidden: true
 
 Groupp: &Groupp
@@ -139,6 +138,10 @@ rule-providers:
     <<: *dom
     path: ./rules/awavenue.mrs
     url: "https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash.mrs"
+  connectivity-check:
+    <<: *dom
+    path: ./rules/connectivity-check.mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/connectivity-check.mrs"
   private:
     <<: *dom
     path: ./rules/private.mrs
@@ -224,8 +227,6 @@ rules:
   - RULE-SET,rejects,🚫 拒绝
   - RULE-SET,directs,Domestic
   - RULE-SET,proxys,Foreign
-  - RULE-SET,cn,Domestic
-  - RULE-SET,cn_ip,Domestic,no-resolve
   - RULE-SET,emby,Emby
   - RULE-SET,ai-chat-!cn,Ai
   - RULE-SET,telegram,Telegram
@@ -238,6 +239,8 @@ rules:
   - RULE-SET,apple,Apple
   - RULE-SET,microsoft,Microsoft
   - RULE-SET,geolocation-!cn,Foreign
+  - RULE-SET,cn,Domestic
+  - RULE-SET,cn_ip,Domestic,no-resolve
   - MATCH,Final
 
 mixed-port: 7890
@@ -297,6 +300,7 @@ sniffer:
 listeners:
   - name: ebpf-in
     type: ebpf
+    mode: hybrid
     network:
       - tcp
       - udp
@@ -304,13 +308,11 @@ listeners:
     bypass-rule-set:
       - cn_ip
     local:
-      enable: true
       data-plane: cgroup
       dns-mode: hijack
       ipv6: true
       bypass-private-address: true
     shared:
-      enable: true
       data-plane: packet_rewrite
       interface:
         - wlan0
@@ -349,9 +351,7 @@ dns:
     - "rule-set:private"
     - "rule-set:googlefcm"
     - "rule-set:ntp"
-    - "+.msftconnecttest.com"
-    - "+.msftncsi.com"
-    - "+.captive.apple.com"
+    - "rule-set:connectivity-check"
   cndoh: &cndoh
     - 'quic://dns.alidns.com'
     - 'https://dns.alidns.com/dns-query'
