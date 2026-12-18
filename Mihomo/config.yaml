@@ -138,10 +138,6 @@ rule-providers:
     <<: *dom
     path: ./rules/awavenue.mrs
     url: "https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash.mrs"
-  connectivity-check:
-    <<: *dom
-    path: ./rules/connectivity-check.mrs
-    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/connectivity-check.mrs"
   private:
     <<: *dom
     path: ./rules/private.mrs
@@ -253,7 +249,7 @@ unified-delay: true
 tcp-concurrent: true
 allow-lan: true
 external-controller: 0.0.0.0:9090
-external-ui: ./dist/
+external-ui: ./ui/
 external-ui-url: "https://github.com/Zephyruso/zashboard/archive/gh-pages-no-fonts.zip"
 skip-auth-prefixes:
   - 10.0.0.0/8
@@ -297,31 +293,30 @@ sniffer:
   skip-domain:
     - "rule-set:private"
 
-listeners:
-  - name: ebpf-in
-    type: ebpf
-    mode: hybrid
-    network:
-      - tcp
-      - udp
-    udp-timeout: 120
-    bypass-rule-set:
-      - cn_ip
-    local:
-      data-plane: cgroup
-      dns-mode: hijack
-      ipv6: true
-      bypass-private-address: true
-    shared:
-      data-plane: packet_rewrite
-      interface:
-        - wlan0
-        - ap0
-        - rndis0
-        - br-lan
-      dns-mode: hijack
-      ipv6: true
-      bypass-private-address: false
+ebpf:
+  enable: true
+  mode: hybrid
+  network:
+    - tcp
+    - udp
+  udp-timeout: 120
+  bypass-rule-set:
+    - cn_ip
+  local:
+    data-plane: cgroup
+    dns-mode: hijack
+    ipv6: true
+    bypass-private-address: true
+  shared:
+    data-plane: packet_rewrite
+    interface:
+      - wlan0
+      - ap0
+      - rndis0
+      - br-lan
+    dns-mode: hijack
+    ipv6: true
+    bypass-private-address: false
 
 tun:
   enable: false
@@ -351,7 +346,6 @@ dns:
     - "rule-set:private"
     - "rule-set:googlefcm"
     - "rule-set:ntp"
-    - "rule-set:connectivity-check"
   cndoh: &cndoh
     - 'quic://dns.alidns.com'
     - 'https://dns.alidns.com/dns-query'
