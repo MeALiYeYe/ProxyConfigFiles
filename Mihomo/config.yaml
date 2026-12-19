@@ -193,7 +193,7 @@ rule-providers:
   apple:
     <<: *dom
     path: ./rules/apple.mrs
-    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo-lite/geosite/apple.mrs"
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs"
   microsoft:
     <<: *dom
     path: ./rules/microsoft.mrs
@@ -293,29 +293,30 @@ sniffer:
   skip-domain:
     - "rule-set:private"
 
-ebpf:
-  enable: true
-  mode: hybrid
-  network:
-    - tcp
-    - udp
-  udp-timeout: 120
-  bypass-rule-set:
-    - cn_ip
-  local:
-    data-plane: cgroup
-    dns-mode: hijack
-    ipv6: true
-  shared:
-    data-plane: packet_rewrite
-    interface:
-      - wlan0
-      - ap0
-      - rndis0
-      - br-lan
-    dns-mode: hijack
-    ipv6: true
-    bypass-private-address: false
+listeners:
+  - name: ebpf-in
+    type: ebpf
+    mode: hybrid
+    network:
+      - tcp
+      - udp
+    udp-timeout: 120
+    bypass-rule-set:
+      - cn_ip
+    local:
+      data-plane: cgroup
+      dns-mode: hijack
+      ipv6: true
+    shared:
+      data-plane: packet_rewrite
+      interface:
+        - wlan0
+        - ap0
+        - rndis0
+        - br-lan
+      dns-mode: hijack
+      ipv6: true
+      bypass-private-address: false
 
 tun:
   enable: false
