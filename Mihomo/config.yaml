@@ -1,10 +1,12 @@
+TestUrl: &TestUrl "https://www.apple.com/library/test/success.html"
+
 Proxyer: &Proxyer
   type: http
   interval: 86400
   exclude-filter: '(?i)(?:套餐|官网|官方|网址|售后|过期|剩余|到期|流量|更新|重置|免流|使用|教程)'
   health-check:
     enable: true
-    url: "https://captive.apple.com"
+    url: *TestUrl
     interval: 300
   header:
     User-Agent:
@@ -16,10 +18,6 @@ proxy-providers:
     <<: *Proxyer
     path: ./proxies/Sub.yaml
     url: http://127.0.0.1:3000/download/collection/Sub?target=ClashMeta
-  VPS:
-    <<: *Proxyer
-    path: ./proxies/VPS.yaml
-    url: http://127.0.0.1:3000/download/VPS?target=ClashMeta
 
 proxies:
   - name: 🟢 直连
@@ -35,7 +33,8 @@ Smartp: &Smartp
   uselightgbm: true
   collectdata: false
   prefer-asn: true
-  url: "https://captive.apple.com"
+  url: *TestUrl
+  interval: 300
   hidden: true
 
 Groupp: &Groupp
@@ -43,11 +42,11 @@ Groupp: &Groupp
   proxies:
     - 🟢 直连
     - 香港
+    - 台湾
     - 狮城
     - 日本
     - 美国
-    - 自由
-  url: "https://captive.apple.com"
+  url: *TestUrl
   hidden: false
 
 proxy-groups:
@@ -86,24 +85,24 @@ proxy-groups:
     icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png"
   - name: 香港
     <<: *Smartp
-    filter: '(?i)(?:香港|🇭🇰|HK|Hong\s?Kong)'
+    filter: '(?i)(?:香港|🇭🇰|\bHK\b|Hong\s?Kong)'
     icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png"
+  - name: 台湾
+    <<: *Smartp
+    filter: '(?i)(?:台湾|🇹🇼|\bTW\b|Taiwan)'
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png"
   - name: 狮城
     <<: *Smartp
-    filter: '(?i)(?:新加坡|🇸🇬|SG|Singapore)'
+    filter: '(?i)(?:新加坡|🇸🇬|\bSG\b|Singapore)'
     icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png"
   - name: 日本
     <<: *Smartp
-    filter: '(?i)(?:日本|🇯🇵|JP|Japan)'
+    filter: '(?i)(?:日本|🇯🇵|\bJP\b|Japan)'
     icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png"
   - name: 美国
     <<: *Smartp
-    filter: '(?i)(?:美国|🇺🇸|US|States|America)'
+    filter: '(?i)(?:美国|🇺🇸|\bUS\b|States|America)'
     icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png"
-  - name: 自由
-    <<: *Smartp
-    filter: '(?i)(?:VPS|hkv|自建)'
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Server.png"
 
 rule-anchor:
   dom: &dom
@@ -255,10 +254,12 @@ skip-auth-prefixes:
   - 10.0.0.0/8
   - 127.0.0.0/8
   - 192.168.0.0/16
+
 geo-auto-update: true
 geo-update-interval: 168
 geox-url:
   asn: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/GeoLite2-ASN.mmdb"
+
 lgbm-auto-update: true
 lgbm-update-interval: 360
 lgbm-url: "https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model-large.bin"
@@ -341,7 +342,7 @@ dns:
   prefer-h3: true
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.0/16
-  fake-ip-range6: fd00::/64
+  fake-ip-range6: fdfe:dcba:9876::/64
   fake-ip-filter:
     - "rule-set:private"
     - "rule-set:googlefcm"
