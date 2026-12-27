@@ -34,7 +34,6 @@ Smartp: &Smartp
   collectdata: false
   prefer-asn: true
   url: *TestUrl
-  interval: 300
   hidden: true
 
 Groupp: &Groupp
