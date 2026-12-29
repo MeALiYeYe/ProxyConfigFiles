@@ -1,4 +1,4 @@
-TestUrl: &TestUrl "https://www.apple.com/library/test/success.html"
+TestUrl: &TestUrl "https://captive.apple.com/"
 
 Proxyer: &Proxyer
   type: http
@@ -38,13 +38,7 @@ Smartp: &Smartp
 
 Groupp: &Groupp
   type: select
-  proxies:
-    - 🟢 直连
-    - 香港
-    - 台湾
-    - 狮城
-    - 日本
-    - 美国
+  proxies: [🟢 直连, 香港, 台湾, 狮城, 日本, 美国]
   url: *TestUrl
   hidden: false
 
@@ -249,10 +243,6 @@ allow-lan: true
 external-controller: 0.0.0.0:9090
 external-ui: ./ui/
 external-ui-url: "https://github.com/Zephyruso/zashboard/archive/gh-pages-no-fonts.zip"
-skip-auth-prefixes:
-  - 10.0.0.0/8
-  - 127.0.0.0/8
-  - 192.168.0.0/16
 
 geo-auto-update: true
 geo-update-interval: 168
@@ -275,45 +265,27 @@ sniffer:
   override-destination: false
   sniff:
     HTTP:
-      ports:
-        - 80
-        - 8080-8880
+      ports: [80, 8080-8880]
       override-destination: true
     TLS:
-      ports:
-        - 443
-        - 5228-5230
-        - 8443
+      ports: [443, 5228-5230, 8443]
     QUIC:
-      ports:
-        - 443
-        - 8443
-  force-domain:
-    - "rule-set:geolocation-!cn"
-  skip-domain:
-    - "rule-set:private"
+      ports: [443, 8443]
 
 listeners:
   - name: ebpf-in
     type: ebpf
     mode: hybrid
-    network:
-      - tcp
-      - udp
+    network: [tcp, udp]
     udp-timeout: 120
-    bypass-rule-set:
-      - cn_ip
+    bypass-rule-set: [cn_ip]
     local:
       data-plane: cgroup
       dns-mode: hijack
       ipv6: true
     shared:
       data-plane: packet_rewrite
-      interface:
-        - wlan0
-        - ap0
-        - rndis0
-        - br-lan
+      interface: [wlan0, ap0, rndis0, br-lan]
       dns-mode: hijack
       ipv6: true
       bypass-private-address: false
