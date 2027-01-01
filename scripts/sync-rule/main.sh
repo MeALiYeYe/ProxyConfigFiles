@@ -16,6 +16,9 @@ bash scripts/sync-rule/generate.sh
 echo "== Mihomo Core & MRS =="
 bash scripts/sync-rule/tomrs.sh
 
+echo "== Sing-box Core & SRS =="
+bash scripts/sync-rule/tosrs.sh
+
 echo "== Commit =="
 bash scripts/sync-rule/commit.sh
 
